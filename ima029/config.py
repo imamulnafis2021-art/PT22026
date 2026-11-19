@@ -56,6 +56,6 @@ AUTO_CANDIDATES = ("Chinese (Simplified)", "Japanese", "Korean", "Bangla")
 LATIN_PROBE_CODES = ("fr", "en")
 LATIN_LANGUAGES = ("French", "German", "Spanish", ENGLISH_LABEL)
 # --- User-friendliness ---
-LOW_CONFIDENCE_THRESHOLD = 0.5   # warn the user when average OCR confidence is below this
-MIN_DIRECT_TEXT_CHARS = 30       # a PDF page with at least this much real text skips OCR
-PRELOAD_MODELS = True            # load all models when the app starts
+LOW_CONFIDENCE_THRESHOLD = 0.5
+MIN_DIRECT_TEXT_CHARS = 30       
+PRELOAD_MODELS = True            
