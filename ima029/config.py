@@ -57,5 +57,5 @@ LATIN_PROBE_CODES = ("fr", "en")
 LATIN_LANGUAGES = ("French", "German", "Spanish", ENGLISH_LABEL)
 # --- User-friendliness ---
 LOW_CONFIDENCE_THRESHOLD = 0.5
-MIN_DIRECT_TEXT_CHARS = 30       
-PRELOAD_MODELS = True            
+MIN_DIRECT_TEXT_CHARS = 30                   
+PRELOAD_MODELS = True
