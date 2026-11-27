@@ -6,20 +6,20 @@ BASE_DIR = Path(__file__).resolve().parent
 OUTPUT_DIR = BASE_DIR / "outputs"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
-# --- Translation model (downloaded automatically from the Hugging Face Hub) ---
+# -- Translation model (downloaded automatically from the Hugging Face Hub) ---
 NLLB_MODEL_NAME = "facebook/nllb-200-distilled-600M"
 TARGET_NLLB_CODE = "eng_Latn"
 MAX_INPUT_TOKENS = 256
 NUM_BEAMS = 2
 TRANSLATION_BATCH_SIZE = 16
 
-# --- Input handling ---
+# --- Input handling --
 ALLOWED_EXTENSIONS = (".jpg", ".jpeg", ".png", ".pdf")
 MAX_PDF_PAGES = 10
 PDF_RENDER_DPI = 150
 MAX_IMAGE_SIDE = 2800  # larger images are downscaled to save GPU memory
 
-# --- OCR ---
+# --- OCR -
 MIN_CONFIDENCE = 0.2  # OCR boxes below this confidence are dropped
 OCR_BATCH_SIZE = 8
 AUTO_DETECT_LABEL = "Auto-detect"
