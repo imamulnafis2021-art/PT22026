@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A fictional personal CV webpage for an HTML homework assignment.">
+  <title>Jahidul | AI & Machine Learning Engineer</title>
+  <style>
+    :root {
+      --navy: #14213d;
+      --blue: #2563eb;
+      --cyan: #06b6d4;
+      --ink: #263247;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --paper: #ffffff;
+      --bg: #f1f5f9;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .page {
+      width: min(100% - 32px, 1050px);
+      margin: 38px auto;
+      background: var(--paper);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 18px 55px rgba(15, 23, 42, .10);
+    }
+
+    header {
+      position: relative;
+      padding: 54px 60px 46px;
+      color: white;
+      background: linear-gradient(120deg, #14213d 0%, #1d4ed8 68%, #0891b2 100%);
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      right: -55px;
+      top: -95px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(255,255,255,.05), 0 0 0 58px rgba(255,255,255,.04);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #bfdbfe;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 6vw, 3.7rem);
+      line-height: 1.1;
+      letter-spacing: -.04em;
+    }
+
+    .role {
+      margin: 13px 0 0;
+      color: #dbeafe;
+      font-size: 1.15rem;
+      font-weight: 500;
+    }
+
+    .header-note {
+      max-width: 650px;
+      margin: 22px 0 0;
+      color: #e0f2fe;
+      font-size: .98rem;
+    }
+
+    .contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin-top: 27px;
+      font-size: .88rem;
+      color: #f8fafc;
+    }
+
+    .contact-strip span { white-space: nowrap; }
+    .contact-strip a { color: inherit; text-decoration: none; }
+    .contact-strip a:hover { text-decoration: underline; }
+
+    main {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 48px;
+      padding: 48px 60px 56px;
+    }
+
+    section { margin-bottom: 34px; }
+    section:last-child { margin-bottom: 0; }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+      color: var(--navy);
+      font-size: 1.05rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    h2::before {
+      content: "";
+      width: 4px;
+      height: 21px;
+      border-radius: 4px;
+      background: linear-gradient(var(--blue), var(--cyan));
+    }
+
+    h3 {
+      margin: 0;
+      color: #172554;
+      font-size: 1rem;
+    }
+
+    p { margin: 8px 0 0; }
+    .muted { color: var(--muted); font-size: .9rem; }
+    .item { margin-bottom: 21px; }
+    .item:last-child { margin-bottom: 0; }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px 12px;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    ul { margin: 9px 0 0; padding-left: 19px; }
+    li { margin: 5px 0; }
+    .project-tags, .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 11px;
+    }
+
+    .tag {
+      padding: 4px 10px;
+      border: 1px solid #dbeafe;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: .76rem;
+      font-weight: 600;
+    }
+
+    .skill-group { margin-bottom: 17px; }
+    .skill-group strong {
+      display: block;
+      margin-bottom: 7px;
+      color: #334155;
+      font-size: .9rem;
+    }
+
+    .side-card {
+      padding: 19px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #f8fafc;
+    }
+
+    .side-card p { font-size: .9rem; }
+    .language-row, .interest-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 9px 0;
+      font-size: .9rem;
+    }
+
+    .level { color: var(--muted); font-size: .82rem; }
+    footer {
+      padding: 18px 60px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+      font-size: .78rem;
+    }
+
+    @media (max-width: 720px) {
+      .page { width: min(100% - 18px, 600px); margin: 9px auto; border-radius: 13px; }
+      header { padding: 38px 25px 34px; }
+      main { grid-template-columns: 1fr; gap: 5px; padding: 34px 25px 40px; }
+      footer { padding: 17px 20px; }
+      .contact-strip { flex-direction: column; gap: 6px; }
+    }
+
+    @media print {
+      body { background: white; }
+      .page { width: 100%; margin: 0; box-shadow: none; border-radius: 0; }
+      header { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .tag { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <p class="eyebrow">Curriculum Vitae</p>
+      <h1>Alex Morgan</h1>
+      <p class="role">AI &amp; Machine Learning Engineer</p>
+      <p class="header-note">
+        Curious and solution-focused technology professional interested in building
+        practical AI systems that make everyday tasks smarter, faster, and more accessible.
+      </p>
+      <div class="contact-strip">
+        <span>✉ <a href="mailto:jahidul@example.com">jahidul@example.com</a></span>
+        <span>☎ +86 1234456789</span>
+        <span>⌖ Portland, Oregon (Fictional)</span>
+        <span>↗ <a href="https://example.com" target="_blank" rel="noopener">Portfolio</a></span>
+      </div>
+    </header>
+
+    <main>
+      <div class="main-column">
+        <section>
+          <h2>Profile</h2>
+          <p>
+            I am an aspiring AI and Machine Learning Engineer with a strong foundation
+            in programming, data analysis, and computer vision. I enjoy turning ideas
+            into useful software, learning new technologies, and collaborating with
+            people from different backgrounds. My goal is to develop reliable,
+            human-centered intelligent applications.
+          </p>
+        </section>
+
+        <section>
+          <h2>Education</h2>
+          <div class="item">
+            <h3>Master of Science in Artificial Intelligence</h3>
+            <div class="meta"><span>Northbridge Institute of Technology (Fictional)</span><span>2024 – 2026</span></div>
+            <p class="muted">Specialization: Applied Machine Learning and Intelligent Systems</p>
+          </div>
+          <div class="item">
+            <h3>Bachelor of Science in Computer Science</h3>
+            <div class="meta"><span>Westlake University (Fictional)</span><span>2020 – 2024</span></div>
+            <p class="muted">Relevant coursework: Data Structures, Algorithms, Databases, Statistics, and Software Engineering</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Projects</h2>
+          <div class="item">
+            <h3>Smart Vision — Object Detection System</h3>
+            <div class="meta"><span>Computer Vision Project</span><span>2025</span></div>
+            <p>Created a prototype that identifies common objects in images and video streams to support simple visual analysis tasks.</p>
+            <div class="project-tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">YOLO</span></div>
+          </div>
+          <div class="item">
+            <h3>Language Assist — AI Text Helper</h3>
+            <div class="meta"><span>Natural Language Processing</span><span>2024</span></div>
+            <p>Designed a web-based prototype that classifies short text and provides basic language assistance using an NLP pipeline.</p>
+            <div class="project-tags"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Flask</span></div>
+          </div>
+          <div class="item">
+            <h3>Image Enhancement Studio</h3>
+            <div class="meta"><span>Deep Learning Project</span><span>2023</span></div>
+            <p>Built an experimental image enhancement workflow to improve the visual quality of low-resolution images.</p>
+            <div class="project-tags"><span class="tag">PyTorch</span><span class="tag">NumPy</span><span class="tag">Pillow</span></div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Experience</h2>
+          <div class="item">
+            <h3>Junior Software Developer — BrightPath Labs</h3>
+            <div class="meta"><span>Fictional Technology Company</span><span>Jun 2024 – Present</span></div>
+            <ul>
+              <li>Assist with developing and testing small Python-based applications.</li>
+              <li>Work with teammates to document features and resolve software issues.</li>
+              <li>Explore ways to integrate machine learning into practical prototypes.</li>
+            </ul>
+          </div>
+          <div class="item">
+            <h3>Technology Intern — PixelWorks Studio</h3>
+            <div class="meta"><span>Fictional Digital Studio</span><span>Jan 2023 – May 2023</span></div>
+            <ul>
+              <li>Supported website updates using HTML, CSS, and JavaScript.</li>
+              <li>Prepared basic test cases and reported interface issues.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <section>
+          <h2>Technical Skills</h2>
+          <div class="skill-group">
+            <strong>Programming</strong>
+            <div class="skill-list"><span class="tag">Python</span><span class="tag">C++</span><span class="tag">JavaScript</span><span class="tag">SQL</span></div>
+          </div>
+          <div class="skill-group">
+            <strong>AI &amp; Data</strong>
+            <div class="skill-list"><span class="tag">Machine Learning</span><span class="tag">Computer Vision</span><span class="tag">NLP</span><span class="tag">Pandas</span><span class="tag">NumPy</span></div>
+          </div>
+          <div class="skill-group">
+            <strong>Frameworks &amp; Tools</strong>
+            <div class="skill-list"><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">Flask</span><span class="tag">Git</span><span class="tag">VS Code</span></div>
+          </div>
+          <div class="skill-group">
+            <strong>Web Development</strong>
+            <div class="skill-list"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Responsive Design</span></div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Core Strengths</h2>
+          <div class="side-card">
+            <ul>
+              <li>Analytical thinking</li>
+              <li>Problem solving</li>
+              <li>Team collaboration</li>
+              <li>Technical communication</li>
+              <li>Continuous learning</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>Languages</h2>
+          <div class="language-row"><span>English</span><span class="level">Professional</span></div>
+          <div class="language-row"><span>Spanish</span><span class="level">Intermediate</span></div>
+          <div class="language-row"><span>French</span><span class="level">Basic</span></div>
+        </section>
+
+        <section>
+          <h2>Interests</h2>
+          <div class="side-card">
+            <p>Artificial Intelligence, open-source software, technology research, creative problem solving, and digital design.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>References</h2>
+          <div class="side-card">
+            <p>Available upon request.</p>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      This CV uses a fictional identity and imaginary background information for educational purposes.
+    </footer>
+  </div>
+</body>
+</html>
