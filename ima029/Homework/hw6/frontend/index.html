@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Course Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Student Course Registration</h1>
+        <p>Explore courses and register online</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Available Courses</h2>
+            <div id="courses" class="course-grid">Loading courses...</div>
+        </section>
+
+        <section class="card">
+            <h2>Register for a Course</h2>
+
+            <form id="registrationForm">
+                <label>Student Name</label>
+                <input type="text" id="studentName" required>
+
+                <label>Email Address</label>
+                <input type="email" id="email" required>
+
+                <label>Select Course</label>
+                <select id="courseId" required>
+                    <option value="">Loading courses...</option>
+                </select>
+
+                <button type="submit">Register Now</button>
+            </form>
+
+            <p id="message"></p>
+        </section>
+
+        <section class="card">
+            <h2>Registered Students</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registrationList"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Student Course Registration System | Docker Homework 6</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
